@@ -52,7 +52,7 @@ def nav(depth, tools=False):
 def footer(depth):
     up = '../' * depth
     return f'''<footer id="about"><div class="wrap"><span>ChillyMZ is Martin E. Zoller. Author of the Jace Halloway series. I rate books chapter by chapter on Instagram and TikTok.</span>
-<nav><a data-track="footer_rate" href="{RATINGS}">Rate chapters</a><a data-track="footer_books" href="{up}#books">Books</a><a data-track="footer_instagram" href="https://instagram.com/chillymz">Instagram</a><a data-track="footer_tiktok" href="https://www.tiktok.com/@chilly.mz">TikTok</a><a data-track="footer_email" href="mailto:martin_zoller@icloud.com">Email</a></nav></div></footer>'''
+<nav><a data-track="footer_rate" href="{RATINGS}">Rate chapters</a><a data-track="footer_books" href="{up}#books">Books</a><a data-track="footer_instagram" href="https://instagram.com/chillymz">Instagram</a><a data-track="footer_tiktok" href="https://www.tiktok.com/@chilly.mz">TikTok</a><a data-track="footer_email" href="mailto:martin_zoller@icloud.com">Email</a><a data-track="footer_terms" href="https://chillymz.github.io/IMDb-website/terms/">Terms</a><a data-track="footer_privacy" href="https://chillymz.github.io/IMDb-website/privacy/">Privacy</a></nav></div></footer>'''
 
 
 def jacket(b, depth, cls='jacket'):
