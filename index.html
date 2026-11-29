@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChillyMZ — Fantasy Author & Screenwriter</title>
-<meta name="description" content="ChillyMZ is a fantasy author and screenwriter. Read Jace Halloway: When Shadows Stir free, browse chapter-by-chapter ratings of Red Rising, Fourth Wing, ACOTAR and more, and get early access to Book 2.">
+<title>ChillyMZ | Fantasy Author & Screenwriter</title>
+<meta name="description" content="ChillyMZ is a fantasy author and screenwriter. Read Jace Halloway: When Shadows Stir free, and see chapter-by-chapter ratings of the fantasy world's best books.">
 <link rel="canonical" href="https://chillymz.github.io/ChillyMZ/">
 <link rel="icon" type="image/png" href="cmz-logo.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ChillyMZ — Fantasy Author & Screenwriter">
+<meta property="og:title" content="ChillyMZ | Fantasy Author & Screenwriter">
 <meta property="og:description" content="Read Jace Halloway: When Shadows Stir free. Chapter-by-chapter ratings of the fantasy world's best books.">
 <meta property="og:image" content="https://chillymz.github.io/ChillyMZ/book-cover.jpeg?v=2">
 <meta property="og:url" content="https://chillymz.github.io/ChillyMZ/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ChillyMZ — Fantasy Author & Screenwriter">
+<meta name="twitter:title" content="ChillyMZ | Fantasy Author & Screenwriter">
 <meta name="twitter:description" content="Read Jace Halloway: When Shadows Stir free. Chapter-by-chapter ratings of the fantasy world's best books.">
 <meta name="twitter:image" content="https://chillymz.github.io/ChillyMZ/book-cover.jpeg?v=2">
 <script>
@@ -24,28 +24,25 @@
         person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
     })
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
   --black: #080808;
   --dark: #0D0D0D;
-  --surface: #111111;
-  --border: #3A3A3A;
-  --border-bright: #555555;
-  --border-white: rgba(255,255,255,0.15);
+  --surface: #131210;
+  --border: rgba(255,255,255,0.1);
+  --border-strong: rgba(255,255,255,0.18);
   --gold: #C9A84C;
   --gold-light: #F0D080;
-  --gold-dim: rgba(201,168,76,0.15);
+  --gold-dim: rgba(201,168,76,0.14);
   --red: #8B1A1A;
-  --red-bright: #C0392B;
-  --red-glow: rgba(192,57,43,0.15);
-  --red-dim: rgba(139,26,26,0.25);
+  --red-bright: #B5432F;
   --white: #FFFFFF;
   --text: #D8D5CE;
-  --grey: #E8E6E0;
-  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --muted: #A6A299;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Montserrat', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -64,8 +61,22 @@ body {
 ::-webkit-scrollbar-track { background: var(--dark); }
 ::-webkit-scrollbar-thumb { background: var(--gold); }
 
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: none; }
+
 .page { display: none; min-height: 100vh; }
 .page.active { display: block; }
+
+/* Motion: press feedback everywhere clickable, respected only when motion is wanted */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .explore-item, .rating-chip, .credential, .nav-links a, .nav-logo, .mobile-menu a, .hamburger, .book-btns a, .book-btns button {
+    transition: transform 0.15s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s var(--ease);
+  }
+  .btn:active, .explore-item:active, .rating-chip:active, .nav-logo:active { transform: scale(0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 
 nav {
   position: fixed;
@@ -74,50 +85,40 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 48px;
-  background: rgba(8,8,8,0.93);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-white);
+  padding: 22px 48px;
+  background: rgba(8,8,8,0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--border);
 }
 
-.nav-logo {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-}
-.nav-logo img { height: 44px; width: auto; object-fit: contain; }
+.nav-logo { cursor: pointer; display: flex; align-items: center; }
+.nav-logo img { height: 40px; width: auto; object-fit: contain; }
 .nav-links { display: flex; gap: 36px; align-items: center; }
 .nav-links a {
-  font-family: var(--font-body);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--grey);
+  color: var(--muted);
   text-decoration: none;
-  transition: color 0.2s;
   cursor: pointer;
 }
 .nav-links a:hover, .nav-links a.active { color: var(--gold); }
 .nav-cta {
   background: var(--gold);
   color: var(--black) !important;
-  padding: 10px 24px;
+  padding: 10px 22px;
   font-weight: 600 !important;
-  letter-spacing: 1.5px !important;
 }
 .nav-cta:hover { background: var(--gold-light) !important; }
 
 .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
-.hamburger span { width: 24px; height: 1.5px; background: var(--white); }
-
-.gold-line { width: 48px; height: 1.5px; background: var(--gold); }
+.hamburger span { width: 22px; height: 1.5px; background: var(--white); }
 
 .section-label {
-  font-family: var(--font-body);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 16px;
@@ -125,19 +126,20 @@ nav {
 
 .btn {
   display: inline-block;
-  font-family: var(--font-display);
-  font-size: 16px;
-  letter-spacing: 3px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.25s;
   border: none;
 }
-.btn-primary { background: var(--gold); color: var(--black); padding: 14px 40px; }
+.btn-primary { background: var(--gold); color: var(--black); padding: 16px 36px; }
 .btn-primary:hover { background: var(--gold-light); }
-.btn-outline { background: transparent; color: var(--gold); padding: 13px 38px; border: 1px solid var(--gold); }
+.btn-outline { background: transparent; color: var(--gold); padding: 15px 34px; border: 1px solid var(--gold); }
 .btn-outline:hover { background: var(--gold-dim); }
 
+/* Hero */
 #home-hero {
   min-height: 100vh;
   display: flex;
@@ -145,326 +147,242 @@ nav {
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 120px 48px 80px;
-  position: relative;
-  overflow: hidden;
+  padding: 140px 48px 80px;
 }
-.hero-bg {
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(201,168,76,0.07) 0%, transparent 70%),
-              radial-gradient(ellipse 30% 40% at 80% 20%, rgba(201,168,76,0.04) 0%, transparent 60%),
-              radial-gradient(ellipse 40% 30% at 10% 80%, rgba(139,26,26,0.12) 0%, transparent 60%),
-              radial-gradient(ellipse 25% 35% at 90% 90%, rgba(192,57,43,0.08) 0%, transparent 60%);
+.hero-content { max-width: 720px; }
+.hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; }
+.hero-title {
+  font-family: var(--font-serif); font-weight: 500;
+  font-size: clamp(56px, 10vw, 112px);
+  line-height: 0.98; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--white);
 }
-.hero-bg-text {
-  position: absolute;
-  font-family: var(--font-display);
-  font-size: clamp(180px, 28vw, 360px);
-  color: rgba(201,168,76,0.03);
-  letter-spacing: -10px;
-  user-select: none;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
-}
-.hero-content { position: relative; z-index: 2; max-width: 800px; }
-.hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
-.hero-title { font-family: var(--font-display); font-size: clamp(72px, 14vw, 160px); line-height: 0.88; letter-spacing: 4px; margin-bottom: 8px; color: var(--white); }
 .hero-title span { color: var(--gold); }
-.hero-subtitle { font-family: var(--font-serif); font-size: clamp(20px, 3vw, 28px); font-style: italic; color: var(--grey); margin-bottom: 32px; }
-.hero-desc { font-size: 15px; color: var(--text); letter-spacing: 0.3px; max-width: 500px; margin: 0 auto 48px; line-height: 1.9; }
-.hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 80px; }
-.hero-stats { display: flex; gap: 64px; justify-content: center; padding-top: 48px; border-top: 1px solid var(--border-white); }
-.stat-number { font-family: var(--font-display); font-size: 42px; color: var(--gold); letter-spacing: 2px; display: block; }
-.stat-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey); }
+.hero-subtitle { font-family: var(--font-serif); font-size: clamp(20px, 2.6vw, 26px); font-style: italic; font-weight: 400; color: var(--text); margin-bottom: 28px; }
+.hero-desc { font-size: 15px; color: var(--muted); max-width: 460px; margin: 0 auto 44px; line-height: 1.9; }
+.hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 72px; }
+.hero-stats { display: flex; gap: 56px; justify-content: center; padding-top: 44px; border-top: 1px solid var(--border); }
+.stat-number { font-family: var(--font-serif); font-weight: 500; font-size: 36px; color: var(--gold); display: block; }
+.stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
 
-.home-section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
-.section-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
-.grid-card {
-  background: var(--surface); padding: 40px 32px;
-  border: 1px solid var(--border-white); cursor: pointer; transition: all 0.25s;
-  position: relative; overflow: hidden;
+/* Home sections */
+.home-section { padding: 90px 48px; max-width: 880px; margin: 0 auto; }
+.explore-list { margin-top: 40px; border-top: 1px solid var(--border); }
+.explore-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 32px 4px; border-bottom: 1px solid var(--border);
+  text-decoration: none; cursor: pointer;
 }
-.grid-card::before {
-  content: ''; position: absolute; bottom: 0; left: 0;
-  width: 100%; height: 2px; background: var(--gold);
-  transform: scaleX(0); transition: transform 0.3s;
+@media (prefers-reduced-motion: no-preference) {
+  .explore-item { transition: padding-left 0.3s var(--ease); }
 }
-.grid-card:hover { background: #1A1A1A; border-color: rgba(255,255,255,0.28); box-shadow: 0 0 20px rgba(255,255,255,0.04); }
-.grid-card:hover::before { transform: scaleX(1); }
-.card-number { font-family: var(--font-display); font-size: 48px; color: var(--gold-dim); letter-spacing: 2px; margin-bottom: 16px; display: block; }
-.card-title { font-family: var(--font-display); font-size: 22px; letter-spacing: 2px; margin-bottom: 12px; color: var(--white); }
-.card-desc { font-size: 14px; color: var(--grey); line-height: 1.9; }
-.card-arrow { display: block; margin-top: 24px; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--red-bright); }
+.explore-item:hover { padding-left: 14px; }
+.explore-title { font-family: var(--font-serif); font-size: 26px; font-style: italic; font-weight: 500; color: var(--white); margin-bottom: 8px; }
+.explore-desc { font-size: 14px; color: var(--muted); max-width: 440px; line-height: 1.75; }
+.explore-arrow { flex-shrink: 0; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
 
 .email-section {
   background: var(--surface);
-  border-top: 1px solid var(--border-white); border-bottom: 1px solid var(--border-white);
-  padding: 80px 48px; text-align: center;
-  position: relative; overflow: hidden;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 90px 48px; text-align: center;
 }
-.email-section::before {
-  content: '';
-  position: absolute;
-  top: -60px; left: 50%; transform: translateX(-50%);
-  width: 600px; height: 200px;
-  background: radial-gradient(ellipse, rgba(139,26,26,0.18) 0%, transparent 70%);
-  pointer-events: none;
-}
-.email-title { font-family: var(--font-display); font-size: clamp(36px, 6vw, 72px); letter-spacing: 3px; margin-bottom: 12px; color: var(--white); }
+.email-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(32px, 5vw, 56px); letter-spacing: -0.01em; margin-bottom: 12px; color: var(--white); }
 .email-title span { color: var(--gold); }
-.email-sub { font-family: var(--font-serif); font-style: italic; color: var(--grey); font-size: 20px; margin-bottom: 40px; }
-.email-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; }
+.email-sub { font-family: var(--font-serif); font-style: italic; color: var(--text); font-size: 19px; margin-bottom: 36px; }
+.email-form { display: flex; gap: 0; max-width: 460px; margin: 0 auto; }
 .email-input {
-  flex: 1; background: var(--dark); border: 1px solid var(--border-white);
-  border-right: none; color: var(--white); padding: 16px 24px;
+  flex: 1; background: var(--dark); border: 1px solid var(--border);
+  border-right: none; color: var(--white); padding: 15px 20px;
   font-family: var(--font-body); font-size: 14px; outline: none;
 }
-.email-input::placeholder { color: var(--grey); }
+.email-input::placeholder { color: var(--muted); }
 .email-input:focus { border-color: var(--gold); }
 .email-submit {
-  background: var(--gold); color: var(--black); border: none;
-  padding: 16px 32px; font-family: var(--font-display); font-size: 15px;
-  letter-spacing: 2px; cursor: pointer; transition: background 0.2s;
+  background: var(--gold); color: var(--black);
+  padding: 15px 28px; font-size: 13px; font-weight: 600; letter-spacing: 1px;
+  cursor: pointer;
 }
 .email-submit:hover { background: var(--gold-light); }
-.email-note { font-size: 12px; color: var(--grey); margin-top: 16px; letter-spacing: 1px; }
+.email-note { font-size: 12px; color: var(--muted); margin-top: 16px; }
 
-.countdown { display: flex; gap: 32px; justify-content: center; margin: 0 0 32px; }
+.countdown { display: flex; gap: 28px; justify-content: center; margin: 0 0 32px; }
 .countdown-unit { text-align: center; }
-.countdown-number { font-family: var(--font-display); font-size: 32px; color: var(--gold); letter-spacing: 1px; display: block; }
-.countdown-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); }
+.countdown-number { font-family: var(--font-serif); font-weight: 500; font-size: 28px; color: var(--gold); display: block; }
+.countdown-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
 
-.page-hero { padding: 160px 48px 80px; max-width: 1200px; margin: 0 auto; }
-.page-hero-title { font-family: var(--font-display); font-size: clamp(56px, 10vw, 120px); letter-spacing: 4px; line-height: 0.9; margin-bottom: 24px; color: var(--white); }
+.page-hero { padding: 150px 48px 70px; max-width: 880px; margin: 0 auto; }
+.page-hero-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(44px, 8vw, 80px); letter-spacing: -0.01em; line-height: 1.02; margin-bottom: 20px; color: var(--white); }
 .page-hero-title span { color: var(--gold); }
-.page-hero-sub { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: var(--grey); max-width: 600px; }
+.page-hero-sub { font-family: var(--font-serif); font-style: italic; font-size: 19px; color: var(--text); max-width: 540px; }
 
+/* Novels */
 .book-showcase {
-  display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px;
-  padding: 80px 48px; max-width: 1200px; margin: 0 auto;
-  align-items: start; border-top: 1px solid var(--border-white);
+  display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 72px;
+  padding: 64px 48px 90px; max-width: 1000px; margin: 0 auto;
+  align-items: start; border-top: 1px solid var(--border);
 }
-.book-cover-wrap { position: sticky; top: 100px; position: relative; }
-.book-cover-img { width: 100%; border: 1px solid var(--border-white); display: block; }
+.book-cover-wrap { position: sticky; top: 100px; }
+.book-cover-img { width: 100%; display: block; }
 .cover-badge {
-  position: absolute; top: 16px; left: 16px;
+  position: absolute; top: 14px; left: 14px;
   background: var(--gold); color: var(--black);
-  font-family: var(--font-display); font-size: 11px;
-  letter-spacing: 2px; padding: 6px 14px; z-index: 2;
+  font-size: 10px; font-weight: 600; letter-spacing: 1px; padding: 6px 12px;
 }
-.book-series { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-.book-title { font-family: var(--font-display); font-size: clamp(36px, 5vw, 64px); letter-spacing: 3px; line-height: 0.95; margin-bottom: 8px; color: var(--white); }
-.book-subtitle { font-family: var(--font-serif); font-style: italic; font-size: 22px; color: var(--grey); margin-bottom: 32px; }
-.book-divider { width: 40px; height: 1px; background: var(--gold); margin-bottom: 32px; }
-.book-desc { font-size: 15px; line-height: 1.9; color: var(--text); margin-bottom: 20px; }
+.book-series { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.book-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -0.01em; line-height: 1; margin-bottom: 6px; color: var(--white); }
+.book-subtitle { font-family: var(--font-serif); font-style: italic; font-size: 21px; color: var(--text); margin-bottom: 28px; }
+.book-divider { width: 36px; height: 1px; background: var(--gold); margin-bottom: 28px; }
+.book-desc { font-size: 15px; line-height: 1.9; color: var(--text); margin-bottom: 18px; }
 .book-quote {
-  border-left: 2px solid var(--red-bright); padding-left: 24px; margin: 32px 0;
-  font-family: var(--font-serif); font-style: italic; font-size: 20px; color: var(--grey); line-height: 1.6;
+  border-left: 2px solid var(--red-bright); padding-left: 20px; margin: 28px 0;
+  font-family: var(--font-serif); font-style: italic; font-size: 19px; color: var(--text); line-height: 1.6;
 }
 .book-meta {
-  display: flex; gap: 40px; padding: 24px 0;
-  border-top: 1px solid var(--border-white); border-bottom: 1px solid var(--border-white); margin-bottom: 32px;
+  display: flex; gap: 36px; padding: 22px 0;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 28px;
 }
-.meta-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey); margin-bottom: 4px; }
-.meta-value { font-family: var(--font-display); font-size: 16px; letter-spacing: 2px; color: var(--white); }
+.meta-item { cursor: default; }
+.meta-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.meta-value { font-family: var(--font-serif); font-weight: 500; font-size: 17px; color: var(--white); }
 .book-btns { display: flex; gap: 16px; flex-wrap: wrap; }
 
-.book2-section { padding: 80px 48px; max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--border-white); }
+.book2-section { padding: 70px 48px; max-width: 1000px; margin: 0 auto; border-top: 1px solid var(--border); }
 .book2-inner {
-  background: var(--surface); border: 1px solid var(--border-white); padding: 64px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
-  position: relative; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border); padding: 56px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
 }
-.book2-inner::before {
-  content: '02'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
-  font-family: var(--font-display); font-size: 240px; color: rgba(201,168,76,0.04); line-height: 1;
-}
-.book2-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-.book2-title { font-family: var(--font-display); font-size: 52px; letter-spacing: 3px; line-height: 0.95; margin-bottom: 16px; color: var(--white); }
-.book2-desc { font-size: 15px; color: var(--text); line-height: 1.8; margin-bottom: 32px; }
-.book2-signup-label { font-size: 14px; color: var(--white); margin-bottom: 16px; }
+.book2-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.book2-title { font-family: var(--font-serif); font-weight: 500; font-size: 42px; letter-spacing: -0.01em; line-height: 1.02; margin-bottom: 14px; color: var(--white); }
+.book2-desc { font-size: 15px; color: var(--text); line-height: 1.8; margin-bottom: 28px; }
+.book2-signup-label { font-size: 14px; color: var(--text); margin-bottom: 16px; }
 
-.ratings-intro { padding: 160px 48px 60px; max-width: 1200px; margin: 0 auto; }
-.ratings-grid { padding: 0 48px 100px; max-width: 1200px; margin: 0 auto; }
-.series-block { margin-bottom: 64px; }
-.series-title { font-family: var(--font-display); font-size: 32px; letter-spacing: 3px; margin-bottom: 4px; color: var(--white); }
-.series-author { font-size: 11px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 24px; }
-.series-books { display: flex; flex-wrap: wrap; gap: 2px; }
-.rating-card {
-  background: var(--surface); border: 1px solid var(--border-white); padding: 24px;
-  width: 180px; transition: all 0.2s; cursor: pointer;
-  display: block; text-decoration: none; color: inherit;
-  font: inherit; text-align: left; appearance: none;
+/* Ratings (lean teaser, since full ratings now live on the companion IMDb-style site) */
+.ratings-highlights { display: flex; flex-wrap: wrap; gap: 2px; max-width: 880px; margin: 0 auto 8px; padding: 0 48px; }
+.rating-chip {
+  flex: 1 1 200px; background: var(--surface); border: 1px solid var(--border);
+  padding: 24px; text-align: left;
 }
-.rating-card:hover { border-color: var(--gold); background: #1A1A1A; box-shadow: 0 0 16px rgba(201,168,76,0.08); }
-.rating-card-title { font-size: 13px; font-weight: 500; margin-bottom: 8px; line-height: 1.3; color: var(--text); }
-.rating-card-score { font-family: var(--font-display); font-size: 28px; color: var(--red-bright); letter-spacing: 1px; }
-.rating-card-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); }
+.rating-chip-title { display: block; font-size: 13px; color: var(--text); margin-bottom: 10px; }
+.rating-chip-score { font-family: var(--font-serif); font-weight: 500; font-size: 30px; color: var(--gold); }
+.ratings-cta { max-width: 560px; margin: 56px auto 100px; padding: 0 48px; text-align: center; }
+.ratings-cta p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
 
-.history-intro { padding: 160px 48px 80px; max-width: 800px; margin: 0 auto; }
-.timeline { padding: 0 48px 100px; max-width: 800px; margin: 0 auto; position: relative; }
-.timeline::before { content: ''; position: absolute; left: 96px; top: 0; bottom: 0; width: 1px; background: var(--border); }
-.timeline-item { display: grid; grid-template-columns: 96px 1fr; gap: 48px; margin-bottom: 64px; position: relative; }
-.timeline-item::before { content: ''; position: absolute; left: 92px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--red-bright); border: 2px solid var(--dark); box-shadow: 0 0 8px var(--red-glow); }
-.timeline-year { font-family: var(--font-display); font-size: 20px; letter-spacing: 2px; color: var(--gold); text-align: right; padding-top: 2px; }
-.timeline-event { font-family: var(--font-display); font-size: 20px; letter-spacing: 1px; margin-bottom: 8px; color: var(--white); }
-.timeline-detail { font-size: 14px; color: var(--text); line-height: 1.9; }
+/* History */
+.timeline { padding: 0 48px 90px; max-width: 700px; margin: 0 auto; }
+.timeline-item { display: grid; grid-template-columns: 72px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--border); }
+.timeline-item:last-child { border-bottom: 1px solid var(--border); }
+.timeline-year { font-family: var(--font-serif); font-weight: 500; font-size: 18px; color: var(--gold); }
+.timeline-event { font-family: var(--font-serif); font-weight: 500; font-size: 19px; margin-bottom: 8px; color: var(--white); }
+.timeline-detail { font-size: 14px; color: var(--muted); line-height: 1.85; }
 .coming-soon-badge {
-  display: inline-block;
-  border: 1px solid var(--border);
-  color: var(--grey);
-  font-size: 10px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  padding: 8px 20px;
-  margin-top: 8px;
+  display: inline-block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--border); padding: 6px 14px; margin-top: 6px;
 }
 
-.logo-evolution { padding: 80px 48px; border-top: 1px solid var(--border-white); max-width: 800px; margin: 0 auto; }
-.logo-row { display: flex; gap: 48px; align-items: center; margin-top: 48px; flex-wrap: wrap; }
-.logo-item { text-align: center; }
+.logo-evolution { padding: 70px 48px; border-top: 1px solid var(--border); max-width: 700px; margin: 0 auto; }
+.logo-evolution h2 { font-family: var(--font-serif); font-weight: 500; font-size: 30px; margin-bottom: 8px; color: var(--white); }
+.logo-evolution p { font-size: 14px; color: var(--muted); max-width: 460px; }
+.logo-row { display: flex; gap: 40px; align-items: center; margin-top: 40px; flex-wrap: wrap; }
 .logo-box {
-  width: 120px; height: 120px; border-radius: 50%; background: var(--surface);
-  border: 2px solid var(--border-white); display: flex; align-items: center; justify-content: center;
-  margin-bottom: 12px; overflow: hidden;
+  width: 100px; height: 100px; border-radius: 50%; background: var(--surface);
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  margin-bottom: 10px; overflow: hidden;
 }
 .logo-box-gold { border-color: var(--gold); }
 .logo-box img { width: 100%; height: 100%; object-fit: cover; }
-.logo-box-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey); }
-.logo-arrow { font-size: 24px; color: var(--border); align-self: center; }
+.logo-box-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+.logo-item { text-align: center; }
+.logo-arrow { font-size: 20px; color: var(--muted); }
 
-.about-hero {
-  min-height: 60vh; display: flex; align-items: flex-end;
-  padding: 120px 48px 80px; border-bottom: 1px solid var(--border-white);
-  position: relative; overflow: hidden;
-}
-.about-hero::before {
-  content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse 50% 60% at 80% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
-}
-.about-hero-content { position: relative; z-index: 1; max-width: 700px; }
-.about-name { font-family: var(--font-display); font-size: clamp(64px, 12vw, 130px); letter-spacing: 4px; line-height: 0.88; margin-bottom: 24px; color: var(--white); }
+/* About */
+.about-hero { padding: 150px 48px 56px; max-width: 880px; margin: 0 auto; }
+.about-name { font-family: var(--font-serif); font-weight: 500; font-size: clamp(48px, 9vw, 92px); letter-spacing: -0.02em; line-height: 1; margin-bottom: 24px; color: var(--white); }
 .about-name span { color: var(--gold); }
-.about-roles { display: flex; gap: 24px; flex-wrap: wrap; }
-.about-role { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--grey); border: 1px solid var(--border-white); padding: 8px 20px; }
+.about-roles { display: flex; gap: 20px; flex-wrap: wrap; }
+.about-role { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 7px 18px; }
 
-.about-body { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding: 80px 48px; max-width: 1200px; margin: 0 auto; }
-.about-heading { font-family: var(--font-display); font-size: 28px; letter-spacing: 2px; margin-bottom: 24px; color: var(--white); }
+.about-body { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; padding: 56px 48px 90px; max-width: 880px; margin: 0 auto; }
+.about-heading { font-family: var(--font-serif); font-weight: 500; font-size: 24px; margin-bottom: 20px; color: var(--white); }
 .what-i-do { list-style: none; }
 .what-i-do li {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--border-white);
-  font-size: 15px;
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid var(--border);
+  font-size: 15px; color: var(--text);
 }
-.what-i-do li:first-child { border-top: 1px solid var(--border-white); }
-.what-i-do li::before { content: ''; width: 6px; height: 6px; background: var(--red-bright); border-radius: 50%; flex-shrink: 0; }
+.what-i-do li:first-child { border-top: 1px solid var(--border); }
 
-.credential { border-top: 1px solid var(--border-white); padding: 20px 0; }
-.credential:last-child { border-bottom: 1px solid var(--border-white); }
-.cred-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
-.cred-value { font-family: var(--font-display); font-size: 18px; letter-spacing: 1px; color: var(--white); }
-.cred-sub { font-size: 13px; color: var(--grey); margin-top: 2px; }
+.credential { border-top: 1px solid var(--border); padding: 18px 0; }
+.credential:last-child { border-bottom: 1px solid var(--border); }
+.cred-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.cred-value { font-family: var(--font-serif); font-weight: 500; font-size: 17px; color: var(--white); }
+.cred-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
-footer { background: var(--black); border-top: 1px solid var(--border-white); padding: 60px 48px 32px; }
-.footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--border-white); flex-wrap: wrap; gap: 32px; }
-.footer-logo { font-family: var(--font-display); font-size: 36px; letter-spacing: 5px; margin-bottom: 8px; color: var(--white); }
+/* Shared quiet closing prompt, used once per page instead of a repeated sales headline */
+.closing-prompt { max-width: 700px; margin: 0 auto; padding: 56px 48px 90px; border-top: 1px solid var(--border); text-align: center; }
+.closing-prompt p { font-family: var(--font-serif); font-style: italic; font-size: 19px; color: var(--text); margin-bottom: 24px; }
+.closing-prompt .btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+footer { background: var(--black); border-top: 1px solid var(--border); padding: 56px 48px 28px; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 44px; padding-bottom: 44px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 32px; }
+.footer-logo { font-family: var(--font-serif); font-weight: 500; font-size: 28px; margin-bottom: 8px; color: var(--white); }
 .footer-logo span { color: var(--gold); }
-.footer-tagline { font-size: 12px; color: var(--grey); letter-spacing: 1px; }
+.footer-tagline { font-size: 12px; color: var(--muted); }
 .footer-links { display: flex; gap: 48px; flex-wrap: wrap; }
-.footer-col-title { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-.footer-col a { display: block; font-size: 14px; color: var(--grey); text-decoration: none; margin-bottom: 8px; cursor: pointer; transition: color 0.2s; }
+.footer-col-title { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.footer-col a { display: block; font-size: 14px; color: var(--muted); text-decoration: none; margin-bottom: 8px; cursor: pointer; }
 .footer-col a:hover { color: var(--white); }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-.footer-copy { font-size: 11px; color: var(--grey); opacity: 0.7; letter-spacing: 1px; }
-.footer-socials { display: flex; gap: 24px; }
-.footer-socials a { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey); text-decoration: none; transition: color 0.2s; }
+.footer-copy { font-size: 11px; color: var(--muted); }
+.footer-socials { display: flex; gap: 20px; }
+.footer-socials a { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-decoration: none; }
 .footer-socials a:hover { color: var(--gold); }
 
+/* Mobile menu: fluid pop instead of a hard display toggle */
 .mobile-menu {
-  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: var(--black); z-index: 999;
-  flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  position: fixed; inset: 0; z-index: 1999;
+  background: var(--black);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  opacity: 0; visibility: hidden; pointer-events: none; transform: scale(0.97);
 }
-.mobile-menu.open { display: flex; }
-.mobile-menu a { font-family: var(--font-display); font-size: 36px; letter-spacing: 4px; color: var(--white); text-decoration: none; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu { transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s; }
+}
+.mobile-menu.open { opacity: 1; visibility: visible; pointer-events: auto; transform: scale(1); }
+.mobile-menu a { font-family: var(--font-serif); font-weight: 500; font-size: 32px; color: var(--white); text-decoration: none; cursor: pointer; }
 .mobile-menu a:hover { color: var(--gold); }
-.mobile-close { position: absolute; top: 24px; right: 24px; font-size: 24px; color: var(--grey); cursor: pointer; background: none; border: none; }
-
-.reel-modal {
-  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(8,8,8,0.92); backdrop-filter: blur(6px); z-index: 2000;
-  align-items: center; justify-content: center; padding: 40px 24px;
-}
-.reel-modal.open { display: flex; }
-.reel-modal-inner { position: relative; max-width: 420px; width: 100%; }
-.reel-modal.image-mode .reel-modal-inner { max-width: 600px; max-height: 90vh; overflow-y: auto; }
-.reel-modal video { width: 100%; max-height: 80vh; display: block; border: 1px solid var(--border-white); background: #000; }
-.reel-modal img { width: 100%; display: none; border: 1px solid var(--border-white); background: #000; }
-.reel-modal.image-mode video { display: none; }
-.reel-modal.image-mode img { display: block; }
-.reel-modal-close {
-  position: absolute; top: -44px; right: 0; font-size: 24px; color: var(--grey);
-  cursor: pointer; background: none; border: none;
-}
-.reel-modal-close:hover { color: var(--gold); }
-
-@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-.fade-up { animation: fadeUp 0.6s ease forwards; }
-.fade-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
-.fade-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
-.fade-up-delay-3 { animation-delay: 0.35s; opacity: 0; }
-.fade-up-delay-4 { animation-delay: 0.5s; opacity: 0; }
+.mobile-close { position: absolute; top: 24px; right: 24px; font-size: 22px; color: var(--muted); cursor: pointer; }
 
 @media (max-width: 768px) {
   nav { padding: 16px 24px; }
   .nav-links { display: none; }
   .hamburger { display: flex; }
-  #home-hero { padding: 100px 24px 60px; }
+  #home-hero { padding: 110px 24px 60px; }
   .hero-stats { gap: 32px; flex-wrap: wrap; }
   .home-section { padding: 60px 24px; }
-  .section-grid-3 { grid-template-columns: 1fr; }
   .email-section { padding: 60px 24px; }
   .email-form { flex-direction: column; }
   .email-input { border-right: 1px solid var(--border); border-bottom: none; }
-  .page-hero { padding: 120px 24px 60px; }
-  .book-showcase { grid-template-columns: 1fr; padding: 40px 24px; gap: 40px; }
+  .page-hero { padding: 120px 24px 50px; }
+  .book-showcase { grid-template-columns: 1fr; padding: 40px 24px; gap: 36px; }
   .book-cover-wrap { position: static; max-width: 300px; }
-  .book2-inner { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
-  .ratings-intro { padding: 120px 24px 40px; }
-  .ratings-grid { padding: 0 24px 60px; }
-  .rating-card { width: 140px; }
-  .history-intro { padding: 120px 24px 60px; }
+  .book2-inner { grid-template-columns: 1fr; padding: 36px 24px; gap: 28px; }
+  .ratings-highlights { padding: 0 24px; }
+  .ratings-cta { padding: 0 24px; }
   .timeline { padding: 0 24px 60px; }
-  .timeline::before { left: 60px; }
-  .timeline-item { grid-template-columns: 60px 1fr; gap: 24px; }
-  .timeline-item::before { left: 56px; }
-  .about-hero { padding: 100px 24px 60px; min-height: auto; }
-  .about-body { grid-template-columns: 1fr; padding: 40px 24px; gap: 40px; }
+  .logo-evolution { padding: 56px 24px; }
+  .about-hero { padding: 110px 24px 48px; }
+  .about-body { grid-template-columns: 1fr; padding: 40px 24px; gap: 36px; }
+  .closing-prompt { padding: 48px 24px 70px; }
   footer { padding: 40px 24px 24px; }
   .footer-top { flex-direction: column; }
-  .logo-row { gap: 24px; }
 }
 </style>
 </head>
 <body>
 
-<div class="reel-modal" id="reelModal" onclick="if(event.target===this) closeReel()">
-  <div class="reel-modal-inner">
-    <button class="reel-modal-close" onclick="closeReel()">X</button>
-    <video id="reelVideo" controls autoplay playsinline></video>
-    <img id="reelImage" alt="Full chapter rating">
-  </div>
-</div>
-
 <div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-close" onclick="closeMobileMenu()">X</button>
+  <button class="mobile-close" onclick="closeMobileMenu()">Close</button>
   <a onclick="showPage('novels'); closeMobileMenu()">Novels</a>
-  <a href="https://chillymz.github.io/IMDb-website/" onclick="closeMobileMenu()">Ratings</a>
+  <a onclick="showPage('ratings'); closeMobileMenu()">Ratings</a>
   <a onclick="showPage('history'); closeMobileMenu()">History</a>
   <a onclick="showPage('about'); closeMobileMenu()">About</a>
   <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="goToBook2Signup(); closeMobileMenu()">Get Book 2 Early</button>
@@ -476,7 +394,7 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
   </div>
   <div class="nav-links">
     <a onclick="showPage('novels')" id="nav-novels">Novels</a>
-    <a href="https://chillymz.github.io/IMDb-website/" id="nav-ratings">Ratings</a>
+    <a onclick="showPage('ratings')" id="nav-ratings">Ratings</a>
     <a onclick="showPage('history')" id="nav-history">History</a>
     <a onclick="showPage('about')" id="nav-about">About</a>
     <a onclick="goToBook2Signup()" class="btn nav-cta">Get Book 2 Early</a>
@@ -489,19 +407,16 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
 <!-- HOME -->
 <div id="page-home" class="page active">
   <section id="home-hero">
-    <div class="hero-bg"></div>
-    <div class="hero-bg-text">CMZ</div>
     <div class="hero-content">
-      <p class="hero-eyebrow fade-up">Fantasy Author · Screenwriter · Content Creator</p>
-      <h1 class="hero-title fade-up fade-up-delay-1">CHILLY<span>MZ</span></h1>
-      <p class="hero-subtitle fade-up fade-up-delay-2">Where stories are built, chapter by chapter.</p>
-      <p class="hero-desc fade-up fade-up-delay-3">Author of Jace Halloway: When Shadows Stir, rating the fantasy world's best books chapter by chapter.</p>
-      <div class="hero-btns fade-up fade-up-delay-4">
+      <p class="hero-eyebrow">Fantasy Author · Screenwriter · Content Creator</p>
+      <h1 class="hero-title">Chilly<span>MZ</span></h1>
+      <p class="hero-subtitle">Where stories are built, chapter by chapter.</p>
+      <p class="hero-desc">Author of Jace Halloway: When Shadows Stir, rating the fantasy world's best books chapter by chapter.</p>
+      <div class="hero-btns">
         <a class="btn btn-primary" href="https://drive.google.com/file/d/1cO6UWN2ovMubYXsLKaPSqnMO60SWI1Pp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Read Jace Halloway Free</a>
-        <a class="btn btn-outline" href="https://chillymz.github.io/IMDb-website/">Chapter Ratings</a>
+        <button class="btn btn-outline" onclick="showPage('ratings')">Chapter Ratings</button>
       </div>
-
-      <div class="hero-stats fade-up fade-up-delay-4">
+      <div class="hero-stats">
         <div><span class="stat-number">1.1M</span><span class="stat-label">Views / 60 Days</span></div>
         <div><span class="stat-number">13K+</span><span class="stat-label">Followers</span></div>
         <div><span class="stat-number">310K+</span><span class="stat-label">Views On One Reel</span></div>
@@ -511,26 +426,28 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
 
   <section class="home-section">
     <div class="section-label">Explore</div>
-    <div class="gold-line" style="margin-bottom:48px;"></div>
-    <div class="section-grid-3">
-      <a class="grid-card" href="https://drive.google.com/file/d/1cO6UWN2ovMubYXsLKaPSqnMO60SWI1Pp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;color:inherit;">
-        <span class="card-number">01</span>
-        <div class="card-title">Jace Halloway</div>
-        <p class="card-desc">Dragon blood. Ancient secrets. A war he was never meant to survive. Book 1 is free and Book 2 is on the way.</p>
-        <span class="card-arrow">Read Now</span>
+    <div class="explore-list">
+      <a class="explore-item" href="https://drive.google.com/file/d/1cO6UWN2ovMubYXsLKaPSqnMO60SWI1Pp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="explore-title">Jace Halloway</div>
+          <p class="explore-desc">Dragon blood. Ancient secrets. A war he was never meant to survive. Book 1 is free and Book 2 is on the way.</p>
+        </div>
+        <span class="explore-arrow">Read Now</span>
       </a>
-      <a class="grid-card" href="https://chillymz.github.io/IMDb-website/" style="display:block;text-decoration:none;color:inherit;">
-        <span class="card-number">02</span>
-        <div class="card-title">Chapter Ratings</div>
-        <p class="card-desc">Every chapter of the best fantasy series scored and mapped out. Red Rising, Fourth Wing, ACOTAR and more.</p>
-        <span class="card-arrow">View Ratings</span>
+      <a class="explore-item" onclick="showPage('ratings')">
+        <div>
+          <div class="explore-title">Chapter Ratings</div>
+          <p class="explore-desc">Every chapter of the best fantasy series scored and mapped out, Red Rising, Fourth Wing, ACOTAR and more.</p>
+        </div>
+        <span class="explore-arrow">View Ratings</span>
       </a>
-      <div class="grid-card" onclick="showPage('history')">
-        <span class="card-number">03</span>
-        <div class="card-title">The Journey</div>
-        <p class="card-desc">From first draft to viral content. The story behind ChillyMZ, Jace Halloway, and building a brand from scratch.</p>
-        <span class="card-arrow">Read Story</span>
-      </div>
+      <a class="explore-item" onclick="showPage('history')">
+        <div>
+          <div class="explore-title">The Journey</div>
+          <p class="explore-desc">From first draft to viral content. The story behind ChillyMZ, Jace Halloway, and building a brand from scratch.</p>
+        </div>
+        <span class="explore-arrow">Read Story</span>
+      </a>
     </div>
   </section>
 
@@ -541,7 +458,7 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
     <div class="countdown" id="countdown-home"></div>
     <form action="https://buttondown.com/api/emails/embed-subscribe/zoller" method="post" target="_blank" class="email-form">
       <input class="email-input" type="email" name="email" placeholder="Enter your email" required>
-      <button class="email-submit" type="submit">GET EARLY ACCESS</button>
+      <button class="email-submit" type="submit">Get Early Access</button>
     </form>
     <p class="email-note">No spam. Just early access, release news, and updates from ChillyMZ.</p>
   </section>
@@ -551,7 +468,7 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
 <div id="page-novels" class="page">
   <div class="page-hero">
     <div class="section-label">The ChillyMZ Universe</div>
-    <h1 class="page-hero-title">THE<br><span>NOVELS</span></h1>
+    <h1 class="page-hero-title">The <span>Novels</span></h1>
     <p class="page-hero-sub">Fantasy worlds built chapter by chapter. Action driven, cinematic, and impossible to put down.</p>
   </div>
 
@@ -562,7 +479,7 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
     </div>
     <div class="book-info">
       <div class="book-series">Book One · The Halloway Series</div>
-      <h2 class="book-title">JACE<br>HALLOWAY</h2>
+      <h2 class="book-title">Jace Halloway</h2>
       <p class="book-subtitle">When Shadows Stir</p>
       <div class="book-divider"></div>
       <p class="book-desc">Seventeen year old Jace Halloway has always been ordinary. Then one night everything changes and he discovers the blood running through his veins is not human.</p>
@@ -572,7 +489,7 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
         <div class="meta-item"><div class="meta-label">Genre</div><div class="meta-value">Dark Fantasy</div></div>
         <div class="meta-item"><div class="meta-label">Status</div><div class="meta-value">Available Now</div></div>
         <div class="meta-item"><div class="meta-label">Price</div><div class="meta-value">Free</div></div>
-        <div class="meta-item" style="cursor:pointer;" onclick="window.location.href='https://chillymz.github.io/IMDb-website/'"><div class="meta-label">Rating</div><div class="meta-value" style="color:var(--gold);">9.0 / 10</div></div>
+        <div class="meta-item" style="cursor:pointer;" onclick="showPage('ratings')"><div class="meta-label">Rating</div><div class="meta-value" style="color:var(--gold);">9.0 / 10</div></div>
       </div>
       <div class="book-btns">
         <a href="https://drive.google.com/file/d/1cO6UWN2ovMubYXsLKaPSqnMO60SWI1Pp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Read Free Now</a>
@@ -585,7 +502,7 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
     <div class="book2-inner">
       <div>
         <div class="book2-label">Coming Soon · Book Two</div>
-        <h2 class="book2-title">JACE<br>HALLOWAY<br>BOOK 2</h2>
+        <h2 class="book2-title">Jace Halloway<br>Book 2</h2>
         <p class="book2-desc">The war has begun. The shadows that stirred in Book 1 have awakened and Jace Halloway is at the center of it all. Release date reveal September 10th.</p>
       </div>
       <div>
@@ -594,7 +511,7 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
         <form action="https://buttondown.com/api/emails/embed-subscribe/zoller" method="post" target="_blank" style="margin-top:24px;">
           <div style="display:flex;flex-direction:column;gap:12px;">
             <input class="email-input" type="email" name="email" placeholder="Your email address" required style="border-right:1px solid var(--border);">
-            <button class="email-submit" type="submit" style="width:100%;padding:16px;">GET EARLY ACCESS</button>
+            <button class="email-submit" type="submit" style="width:100%;padding:16px;">Get Early Access</button>
           </div>
         </form>
         <p class="email-note" style="margin-top:12px;">No spam, ever.</p>
@@ -603,135 +520,32 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
   </div>
 </div>
 
-<!-- RATINGS -->
+<!-- RATINGS (lean teaser: the full chapter grids now live on the companion ratings site) -->
 <div id="page-ratings" class="page">
-  <div class="ratings-intro">
-    <div class="section-label">ChillyMZ Chapter Ratings</div>
-    <h1 class="page-hero-title">CHAPTER<br><span>RATINGS</span></h1>
-    <p class="page-hero-sub">Every chapter of the best fantasy series scored, mapped, and broken down. Tap any book for the full chapter grid.</p>
+  <div class="page-hero">
+    <div class="section-label">Chapter Ratings</div>
+    <h1 class="page-hero-title">Every chapter,<br><span>scored.</span></h1>
+    <p class="page-hero-sub">Red Rising, Mistborn, Fourth Wing and more, rated chapter by chapter, including my own book.</p>
   </div>
-  <div class="ratings-grid">
-    <div class="series-block">
-      <div class="series-title">Jace Halloway</div>
-      <div class="series-author">ChillyMZ</div>
-      <div class="series-books">
-        <a class="rating-card" style="border-color:rgba(201,168,76,0.3);" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">When Shadows Stir</div><div class="rating-card-score" style="color:var(--gold);">9.0</div><div class="rating-card-label">/ 10 · Amazing</div></a>
-      </div>
-    </div>
-    <div class="series-block">
-      <div class="series-title">Red Rising Saga</div>
-      <div class="series-author">Pierce Brown</div>
-      <div class="series-books">
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Red Rising</div><div class="rating-card-score">9.3</div><div class="rating-card-label">/ 10 · Amazing</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Golden Son</div><div class="rating-card-score">9.6</div><div class="rating-card-label">/ 10 · Amazing</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Morning Star</div><div class="rating-card-score">9.7</div><div class="rating-card-label">/ 10 · Amazing</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Iron Gold</div><div class="rating-card-score">9.2</div><div class="rating-card-label">/ 10 · Amazing</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Dark Age</div><div class="rating-card-score">9.6</div><div class="rating-card-label">/ 10 · Amazing</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Light Bringer</div><div class="rating-card-score">9.8</div><div class="rating-card-label">/ 10 · Amazing</div></a>
-      </div>
-    </div>
-    <div class="series-block">
-      <div class="series-title">The Empyrean</div>
-      <div class="series-author">Rebecca Yarros</div>
-      <div class="series-books">
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Fourth Wing</div><div class="rating-card-score">8.9</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Iron Flame</div><div class="rating-card-score">8.2</div><div class="rating-card-label">/ 10 · Great</div></a>
-      </div>
-    </div>
-    <div class="series-block">
-      <div class="series-title">A Song of Ice and Fire</div>
-      <div class="series-author">George R.R. Martin</div>
-      <div class="series-books">
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Game of Thrones</div><div class="rating-card-score">8.1</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">A Clash of Kings</div><div class="rating-card-score">8.1</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">A Storm of Swords</div><div class="rating-card-score">8.9</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">A Feast for Crows</div><div class="rating-card-score">6.8</div><div class="rating-card-label">/ 10 · Mid</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">A Dance with Dragons</div><div class="rating-card-score">8.6</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Fire and Blood</div><div class="rating-card-score">8.0</div><div class="rating-card-label">/ 10 · Great</div></a>
-      </div>
-    </div>
-    <div class="series-block">
-      <div class="series-title">A Court of Thorns and Roses</div>
-      <div class="series-author">Sarah J. Maas</div>
-      <div class="series-books">
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">A Court of Thorns and Roses</div><div class="rating-card-score">8.2</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">A Court of Mist and Fury</div><div class="rating-card-score">8.4</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">A Court of Wings and Ruin</div><div class="rating-card-score">8.0</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">A Court of Frost and Starlight</div><div class="rating-card-score">7.9</div><div class="rating-card-label">/ 10 · Mid</div></a>
-      </div>
-    </div>
-    <div class="series-block">
-      <div class="series-title">Shadow and Bone</div>
-      <div class="series-author">Leigh Bardugo</div>
-      <div class="series-books">
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Shadow and Bone</div><div class="rating-card-score">8.4</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Siege and Storm</div><div class="rating-card-score">—</div><div class="rating-card-label">Coming Soon</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Ruin and Rising</div><div class="rating-card-score">—</div><div class="rating-card-label">Coming Soon</div></a>
-      </div>
-    </div>
-    <div class="series-block">
-      <div class="series-title">Mistborn</div>
-      <div class="series-author">Brandon Sanderson</div>
-      <div class="series-books">
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">The Final Empire</div><div class="rating-card-score">8.75</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">The Well of Ascension</div><div class="rating-card-score">8.65</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">The Hero of Ages</div><div class="rating-card-score">8.75</div><div class="rating-card-label">/ 10 · Great</div></a>
-      </div>
-    </div>
-    <div class="series-block">
-      <div class="series-title">The Stormlight Archive</div>
-      <div class="series-author">Brandon Sanderson</div>
-      <div class="series-books">
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">The Way of Kings</div><div class="rating-card-score">8.71</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Words of Radiance</div><div class="rating-card-score">8.32</div><div class="rating-card-label">/ 10 · Great</div></a>
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Oathbringer</div><div class="rating-card-score">8.66</div><div class="rating-card-label">/ 10 · Great</div></a>
-      </div>
-    </div>
-    <div class="series-block">
-      <div class="series-title">Skyward</div>
-      <div class="series-author">Brandon Sanderson</div>
-      <div class="series-books">
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Defiant</div><div class="rating-card-score">8.73</div><div class="rating-card-label">/ 10 · Great</div></a>
-      </div>
-    </div>
-    <div class="series-block">
-      <div class="series-title">The Kingkiller Chronicle</div>
-      <div class="series-author">Patrick Rothfuss</div>
-      <div class="series-books">
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">The Name of the Wind</div><div class="rating-card-score">9.7</div><div class="rating-card-label">/ 10 · Amazing</div></a>
-      </div>
-    </div>
-    <div class="series-block">
-      <div class="series-title">The Folk of the Air</div>
-      <div class="series-author">Holly Black</div>
-      <div class="series-books">
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">The Cruel Prince</div><div class="rating-card-score">9.4</div><div class="rating-card-label">/ 10 · Amazing</div></a>
-      </div>
-    </div>
-    <div class="series-block">
-      <div class="series-title">Standalone</div>
-      <div class="series-author">Andy Weir</div>
-      <div class="series-books">
-        <a class="rating-card" href="https://chillymz.github.io/IMDb-website/"><div class="rating-card-title">Project Hail Mary</div><div class="rating-card-score">9.3</div><div class="rating-card-label">/ 10 · Amazing</div></a>
-      </div>
-    </div>
-    <div style="margin-top:64px;padding-top:64px;border-top:1px solid var(--border-white);text-align:center;">
-      <div class="section-label">Enjoyed These?</div>
-      <h2 style="font-family:var(--font-display);font-size:clamp(32px,5vw,56px);letter-spacing:2px;margin-bottom:24px;color:var(--white);">CHILLYMZ'S OWN BOOK IS RATED <span style="color:var(--gold);">9.0 / 10</span></h2>
-      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-        <a class="btn btn-primary" href="https://drive.google.com/file/d/1cO6UWN2ovMubYXsLKaPSqnMO60SWI1Pp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Read It Free</a>
-        <button class="btn btn-outline" onclick="goToBook2Signup()">Get Book 2 Early</button>
-        <a href="https://instagram.com/chillymz" target="_blank" class="btn btn-outline">@chillymz on Instagram</a>
-      </div>
-    </div>
+  <div class="ratings-highlights">
+    <div class="rating-chip"><span class="rating-chip-title">When Shadows Stir</span><span class="rating-chip-score">9.0</span></div>
+    <div class="rating-chip"><span class="rating-chip-title">The Name of the Wind</span><span class="rating-chip-score">9.7</span></div>
+    <div class="rating-chip"><span class="rating-chip-title">Project Hail Mary</span><span class="rating-chip-score">9.3</span></div>
+    <div class="rating-chip"><span class="rating-chip-title">The Cruel Prince</span><span class="rating-chip-score">9.4</span></div>
+    <div class="rating-chip"><span class="rating-chip-title">Red Rising</span><span class="rating-chip-score">9.3</span></div>
+    <div class="rating-chip"><span class="rating-chip-title">Fourth Wing</span><span class="rating-chip-score">8.9</span></div>
+  </div>
+  <div class="ratings-cta">
+    <p>Every chapter of these and 80-plus other books is scored, mapped, and broken down on the full ratings site.</p>
+    <a class="btn btn-primary" href="https://chillymz.github.io/IMDb-website/" target="_blank" rel="noopener noreferrer">See Every Rating</a>
   </div>
 </div>
 
 <!-- HISTORY -->
 <div id="page-history" class="page">
-  <div class="history-intro">
+  <div class="page-hero">
     <div class="section-label">The Story Behind ChillyMZ</div>
-    <h1 class="page-hero-title">BRAND<br><span>HISTORY</span></h1>
+    <h1 class="page-hero-title">Brand <span>History</span></h1>
     <p class="page-hero-sub">Every brand starts somewhere. This is where ChillyMZ started and where it is going.</p>
   </div>
   <div class="timeline">
@@ -766,8 +580,8 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
   </div>
   <div class="logo-evolution">
     <div class="section-label">Logo Evolution</div>
-    <h2 style="font-family:var(--font-display);font-size:32px;letter-spacing:2px;margin-bottom:8px;color:var(--white);">FROM JH TO <span style="color:var(--gold);">CMZ</span></h2>
-    <p style="font-size:14px;color:var(--text);max-width:500px;">The brand identity evolved from the Jace Halloway book logo to the ChillyMZ creator brand.</p>
+    <h2>From JH to <span style="color:var(--gold);">CMZ</span></h2>
+    <p>The brand identity evolved from the Jace Halloway book logo to the ChillyMZ creator brand.</p>
     <div class="logo-row">
       <div class="logo-item">
         <div class="logo-box"><img src="jh-logo.jpeg" alt="JH Logo"></div>
@@ -776,16 +590,15 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
       <div class="logo-arrow">to</div>
       <div class="logo-item">
         <div class="logo-box logo-box-gold">
-          <span style="font-family:var(--font-display);font-size:32px;letter-spacing:2px;color:var(--white);">C<span style="color:var(--gold);">MZ</span></span>
+          <span style="font-family:var(--font-serif);font-weight:500;font-size:28px;color:var(--white);">C<span style="color:var(--gold);">MZ</span></span>
         </div>
         <div class="logo-box-label">Current · 2026</div>
       </div>
     </div>
   </div>
-  <div style="margin:0 48px 100px;padding-top:64px;border-top:1px solid var(--border-white);text-align:center;max-width:800px;margin-left:auto;margin-right:auto;">
-    <div class="section-label">What's Next</div>
-    <h2 style="font-family:var(--font-display);font-size:clamp(32px,5vw,56px);letter-spacing:2px;margin-bottom:24px;color:var(--white);">READ THE STORY <span style="color:var(--gold);">SO FAR</span></h2>
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+  <div class="closing-prompt">
+    <p>Start with Book One, free.</p>
+    <div class="btns">
       <a class="btn btn-primary" href="https://drive.google.com/file/d/1cO6UWN2ovMubYXsLKaPSqnMO60SWI1Pp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Read Book 1 Free</a>
       <button class="btn btn-outline" onclick="goToBook2Signup()">Get Book 2 Early</button>
     </div>
@@ -795,13 +608,11 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
 <!-- ABOUT -->
 <div id="page-about" class="page">
   <div class="about-hero">
-    <div class="about-hero-content">
-      <h1 class="about-name">CHILLY<span>MZ</span></h1>
-      <div class="about-roles">
-        <span class="about-role">Fantasy Author</span>
-        <span class="about-role">Screenwriter</span>
-        <span class="about-role">Content Creator</span>
-      </div>
+    <h1 class="about-name">Chilly<span>MZ</span></h1>
+    <div class="about-roles">
+      <span class="about-role">Fantasy Author</span>
+      <span class="about-role">Screenwriter</span>
+      <span class="about-role">Content Creator</span>
     </div>
   </div>
   <div class="about-body">
@@ -820,10 +631,9 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
       <div class="credential"><div class="cred-label">Contact</div><div class="cred-value">Get In Touch</div><div class="cred-sub"><a href="mailto:martin_zoller@icloud.com" style="color:var(--gold);text-decoration:none;">martin_zoller@icloud.com</a></div></div>
     </div>
   </div>
-  <div style="margin:0 48px 100px;padding-top:64px;border-top:1px solid var(--border-white);text-align:center;max-width:800px;margin-left:auto;margin-right:auto;">
-    <div class="section-label">Ready To Dive In?</div>
-    <h2 style="font-family:var(--font-display);font-size:clamp(32px,5vw,56px);letter-spacing:2px;margin-bottom:24px;color:var(--white);">START WITH <span style="color:var(--gold);">BOOK ONE</span></h2>
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+  <div class="closing-prompt">
+    <p>Ready to dive in? Start with Book One.</p>
+    <div class="btns">
       <a class="btn btn-primary" href="https://drive.google.com/file/d/1cO6UWN2ovMubYXsLKaPSqnMO60SWI1Pp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Read Book 1 Free</a>
       <button class="btn btn-outline" onclick="goToBook2Signup()">Get Book 2 Early</button>
     </div>
@@ -833,7 +643,7 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
 <footer>
   <div class="footer-top">
     <div>
-      <div class="footer-logo">CHILLY<span>MZ</span></div>
+      <div class="footer-logo">Chilly<span>MZ</span></div>
       <div class="footer-tagline">Fantasy Author · Screenwriter · Content Creator</div>
     </div>
     <div class="footer-links">
@@ -841,7 +651,7 @@ footer { background: var(--black); border-top: 1px solid var(--border-white); pa
         <div class="footer-col-title">Navigate</div>
         <a onclick="showPage('home')">Home</a>
         <a onclick="showPage('novels')">Novels</a>
-        <a href="https://chillymz.github.io/IMDb-website/">Chapter Ratings</a>
+        <a onclick="showPage('ratings')">Chapter Ratings</a>
         <a onclick="showPage('history')">Brand History</a>
         <a onclick="showPage('about')">About</a>
       </div>
@@ -882,27 +692,6 @@ function showPage(name) {
 }
 function openMobileMenu() { document.getElementById('mobileMenu').classList.add('open'); document.body.style.overflow = 'hidden'; }
 function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow = ''; }
-function openReel(src) {
-  const modal = document.getElementById('reelModal');
-  const isImage = /\.(png|jpe?g|webp)$/i.test(src);
-  modal.classList.toggle('image-mode', isImage);
-  if (isImage) {
-    document.getElementById('reelImage').src = src;
-  } else {
-    document.getElementById('reelVideo').src = src;
-  }
-  modal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  posthog.capture('reel_viewed', { src: src });
-}
-function closeReel() {
-  const video = document.getElementById('reelVideo');
-  video.pause();
-  video.src = '';
-  document.getElementById('reelImage').src = '';
-  document.getElementById('reelModal').classList.remove('open');
-  document.body.style.overflow = '';
-}
 function startCountdown(elId, targetIso) {
   const el = document.getElementById(elId);
   if (!el) return;
