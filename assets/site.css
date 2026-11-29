@@ -125,14 +125,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink);text-decoration:un
 .tiles .arrow,.shelf .arrow{border-bottom-color:var(--gold)}
 .tile .pic.type{background:var(--night)}
 @media (max-width:560px){.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.book strong{font-size:19px}.proof b{font-size:38px}}
-/* Cookie banner (same choice as the ratings site) */
-.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:760px;margin:0 auto;background:#fffdf8;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 40px -12px rgba(13,18,20,.45);padding:18px 20px;display:grid;grid-template-columns:1fr 260px;gap:18px;align-items:center}
-.consent h2{font-size:28px;margin-bottom:4px}
-.consent p{font-size:14px;color:var(--muted)}
-.consent mark{background:linear-gradient(transparent 52%,var(--gold) 52%,var(--gold) 92%,transparent 92%);color:var(--ink);font-weight:800;padding:0 3px;white-space:nowrap}
-.consent a{color:var(--ink)}
-.consent-actions{display:flex;gap:10px}
-.consent-actions button{flex:1;min-height:46px;border-radius:6px;font:800 15px var(--sans);cursor:pointer}
-.consent-actions [data-c=deny]{background:#fff;color:var(--ink);border:1.5px solid #8c8478}
-.consent-actions [data-c=allow]{background:#1f7a3f;color:#fff;border:1.5px solid #1f7a3f}
-@media (max-width:640px){.consent{grid-template-columns:1fr;gap:12px}}
+/* Cookie banner: dark card, one main action (same as the ratings site) */
+.consent{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:440px;margin:0 auto;background:#202325;color:#f2f2f2;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:24px 24px 18px;font:16px/1.5 var(--sans)}
+.consent h2{font:700 24px/1.2 var(--sans);text-transform:none;letter-spacing:-.01em;color:#fff;margin:0 0 10px}
+.consent p{color:#d9dcde;margin:0 0 18px}
+.consent .cc-noads{color:#fff}
+.consent .cc-primary{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--gold);color:var(--night);font:700 17px var(--sans);cursor:pointer;transition:transform .1s ease-out,background .15s}
+.consent .cc-primary:hover{background:#d9ba5e}.consent .cc-primary:active{transform:scale(.98)}
+.consent .cc-links{display:flex;justify-content:center;gap:22px;margin-top:12px}
+.consent .cc-links button,.consent .cc-links a{background:none;border:0;padding:6px 2px;color:#c9cdd0;font:500 15px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.consent .cc-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #34383b;cursor:pointer}
+.consent .cc-row div{display:flex;flex-direction:column}.consent .cc-row b{color:#fff}.consent .cc-row span{color:#aab0b4;font-size:13px;line-height:1.4}
+.consent .cc-always{flex:none;font-size:13px!important;color:var(--gold)!important;font-weight:600}
+.consent input[role=switch]{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;border-radius:999px;background:#4a4f53;position:relative;cursor:pointer;margin:0;transition:background .15s}
+.consent input[role=switch]::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.consent input[role=switch]:checked{background:var(--gold)}.consent input[role=switch]:checked::after{transform:translateX(20px)}
+.consent .cc-row+.cc-primary{margin-top:18px}
