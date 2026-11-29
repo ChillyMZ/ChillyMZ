@@ -1,0 +1,36 @@
+/* Reading pages: comfortable serif column, night mode and text size saved per browser. */
+.reader{--bg:var(--paper);--fg:var(--ink);--soft:var(--muted);background:var(--bg);color:var(--fg)}
+.reader.night{--bg:#16130f;--fg:#e9e2d4;--soft:#a89d8d;--line:#2e2922;--card:#201c17}
+.reader.night .top{background:rgba(22,19,15,.88)}
+.reader.night .brand,.reader.night .top nav a:not(.rate){color:var(--fg)}
+.reader.night a{color:#7fc2cb}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--teal);width:0;z-index:20}
+.chapter{max-width:36rem;margin:0 auto;padding:44px 22px 40px}
+.chapter .where{font-size:14px;color:var(--soft);margin-bottom:6px}
+.chapter h1{font-size:clamp(36px,6vw,52px);margin-bottom:34px}
+.prose{font-family:var(--serif);font-size:var(--fs,21px);line-height:1.65}
+.prose p{margin:0}
+.prose p+p{text-indent:1.4em}
+.tools{display:flex;gap:6px;align-items:center}
+.reader .tools button{font:inherit;font-size:14px;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer;min-width:36px}
+.reader .tools button:hover{border-color:var(--teal)}
+.after{max-width:36rem;margin:0 auto;padding:0 22px 64px}
+.rate-box{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:20px 22px;margin:8px 0 28px}
+.rate-box h2{font-size:26px;margin-bottom:6px}
+.rate-box p{color:var(--soft);margin-bottom:14px;font-size:16px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toc{max-width:40rem;margin:0 auto;padding:44px 22px 64px}
+.toc h1{font-size:clamp(36px,6vw,52px);margin:6px 0 10px}
+.toc .meta{color:var(--soft);font-size:15px;margin-bottom:24px}
+.toc ol{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.toc li a{display:flex;justify-content:space-between;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font-family:var(--serif);font-size:20px}
+.toc li a:hover{color:var(--teal)}
+.toc li a small{font-family:var(--sans);font-size:13px;color:var(--soft);white-space:nowrap}
+.toc li a.done small::after{content:" · read";color:var(--teal)}
+.continue{display:none;margin:4px 0 8px}
+.continue.on{display:block}
+.toc-head{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:end}
+.toc-head img{border-radius:5px;box-shadow:0 14px 30px -12px rgba(28,26,23,.45)}
+@media (max-width:520px){.toc-head{grid-template-columns:96px 1fr;gap:16px}}
+
+@media (max-width:480px){.reader .brand span{display:none}}
