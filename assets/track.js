@@ -6,8 +6,9 @@
  var API='https://ysxaabrbngghbhfdfcqy.supabase.co/functions/v1/chillymz-analytics',VISITOR='chillymz.analytics.visitor',SESSION='chillymz.analytics.session';
  var body=document.body,view=body.getAttribute('data-view')||'site-home',book=body.getAttribute('data-ratings-book')||undefined,chap=parseInt(body.getAttribute('data-chapter-num')||'',10)||undefined;
  function cookie(k){return document.cookie.split('; ').indexOf(k)>=0}
- function choice(){return cookie('chillymz_metrics=allow')&&cookie('chillymz_metrics_version=4')?'allow':cookie('chillymz_metrics=deny')?'deny':null}
- function allowed(){return choice()==='allow'&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl}
+ // Banner shows until the visitor answers the current notice (version 5); a Yes to version 4 still counts meanwhile.
+ function choice(){if(!cookie('chillymz_metrics_version=5'))return null;return cookie('chillymz_metrics=allow')?'allow':cookie('chillymz_metrics=deny')?'deny':null}
+ function allowed(){return cookie('chillymz_metrics=allow')&&(cookie('chillymz_metrics_version=4')||cookie('chillymz_metrics_version=5'))&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl}
  function uuid(){return crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,function(c){return(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)})}
  function ids(){var now=Date.now(),v,s;try{v=JSON.parse(localStorage.getItem(VISITOR)||'null');s=JSON.parse(sessionStorage.getItem(SESSION)||'null')}catch(e){}
   if(!v||v.expires<now){v={id:uuid(),expires:now+90*86400000};try{localStorage.setItem(VISITOR,JSON.stringify(v))}catch(e){}}
@@ -34,11 +35,12 @@
  addEventListener('pagehide',function(){send('exit')});
  setInterval(function(){if(document.visibilityState==='visible')send('heartbeat')},30000);
  // Cookie banner, same choice as the ratings site
- function start(){started=performance.now();send('view')}
- if(choice()){start();return}
+ var startedOnce=false;function start(){startedOnce=true;started=performance.now();send('view')}
+ if(allowed())start();
+ if(choice())return;
  var box=document.createElement('section');box.className='consent';box.setAttribute('aria-label','Cookie preferences');
  box.innerHTML='<div><h2>Allow cookies?</h2><p>We use cookies to see how the site is used, so we can make ChillyMZ better. <mark>No ads, ever.</mark> <a href="https://chillymz.github.io/IMDb-website/privacy/">Privacy policy</a></p></div><div class="consent-actions"><button type="button" data-c="deny">No</button><button type="button" data-c="allow">Yes</button></div>';
  box.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-c');if(!v)return;var dnt=navigator.doNotTrack==='1'||navigator.globalPrivacyControl;if(dnt)v='deny';var sec=location.protocol==='https:'?'; Secure':'';
-  document.cookie='chillymz_metrics='+v+'; Path=/; Max-Age=15552000; SameSite=Lax'+sec;document.cookie='chillymz_metrics_version=4; Path=/; Max-Age=15552000; SameSite=Lax'+sec;box.remove();if(v==='allow')start();else{try{localStorage.removeItem(VISITOR);sessionStorage.removeItem(SESSION)}catch(e){}}});
+  document.cookie='chillymz_metrics='+v+'; Path=/; Max-Age=15552000; SameSite=Lax'+sec;document.cookie='chillymz_metrics_version=5; Path=/; Max-Age=15552000; SameSite=Lax'+sec;box.remove();if(v==='allow'){if(!startedOnce)start()}else{try{localStorage.removeItem(VISITOR);sessionStorage.removeItem(SESSION)}catch(e){}}});
  document.body.appendChild(box);
 })();
