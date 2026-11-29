@@ -69,18 +69,26 @@ button { font: inherit; color: inherit; background: none; border: none; }
 
 /* Motion: press feedback everywhere clickable, respected only when motion is wanted */
 @media (prefers-reduced-motion: no-preference) {
-  .btn, .explore-item, .rating-chip, .credential, .nav-links a, .nav-logo, .mobile-menu a, .hamburger, .book-btns a, .book-btns button {
+  .btn, .tile, .rating-chip, .credential, .nav-links a, .nav-logo, .mobile-menu a, .hamburger, .book-btns a, .book-btns button {
     transition: transform 0.15s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s var(--ease);
   }
-  .btn:active, .explore-item:active, .rating-chip:active, .nav-logo:active { transform: scale(0.97); }
+  .btn:active, .nav-logo:active { transform: scale(0.97); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
 
+.utility-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+  background: var(--black);
+  text-align: center; padding: 9px 16px;
+  font-size: 10px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
+}
+.utility-bar strong { color: var(--gold); font-weight: 600; }
+
 nav {
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: 34px; left: 0; right: 0;
   z-index: 1000;
   display: flex;
   justify-content: space-between;
@@ -141,45 +149,55 @@ nav {
 
 /* Hero */
 #home-hero {
+  position: relative;
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  text-align: center;
-  padding: 140px 48px 80px;
+  overflow: hidden;
 }
-.hero-content { max-width: 720px; }
+.hero-art { position: absolute; top: 0; right: 0; bottom: 0; width: 58%; }
+.hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.hero-art::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--dark) 0%, rgba(13,13,13,0) 25%); }
+.hero-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,8,8,0.5) 0%, rgba(8,8,8,0) 45%); }
+.hero-content { position: relative; z-index: 2; max-width: 560px; padding: 174px 48px 80px; text-align: left; }
 .hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; }
 .hero-title {
   font-family: var(--font-serif); font-weight: 500;
-  font-size: clamp(56px, 10vw, 112px);
+  font-size: clamp(56px, 8vw, 96px);
   line-height: 0.98; letter-spacing: -0.02em;
   margin-bottom: 20px; color: var(--white);
 }
 .hero-title span { color: var(--gold); }
 .hero-subtitle { font-family: var(--font-serif); font-size: clamp(20px, 2.6vw, 26px); font-style: italic; font-weight: 400; color: var(--text); margin-bottom: 28px; }
-.hero-desc { font-size: 15px; color: var(--muted); max-width: 460px; margin: 0 auto 44px; line-height: 1.9; }
-.hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 72px; }
-.hero-stats { display: flex; gap: 56px; justify-content: center; padding-top: 44px; border-top: 1px solid var(--border); }
-.stat-number { font-family: var(--font-serif); font-weight: 500; font-size: 36px; color: var(--gold); display: block; }
+.hero-desc { font-size: 15px; color: var(--muted); max-width: 460px; margin: 0 0 44px; line-height: 1.9; }
+.hero-btns { display: flex; gap: 16px; justify-content: flex-start; flex-wrap: wrap; margin-bottom: 64px; }
+.hero-stats { display: flex; gap: 48px; justify-content: flex-start; padding-top: 40px; border-top: 1px solid var(--border); }
+.stat-number { font-family: var(--font-serif); font-weight: 500; font-size: 32px; color: var(--gold); display: block; }
 .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
 
 /* Home sections */
 .home-section { padding: 90px 48px; max-width: 880px; margin: 0 auto; }
-.explore-list { margin-top: 40px; border-top: 1px solid var(--border); }
-.explore-item {
-  display: flex; justify-content: space-between; align-items: center; gap: 24px;
-  padding: 32px 4px; border-bottom: 1px solid var(--border);
-  text-decoration: none; cursor: pointer;
+.tiles-section { max-width: 1200px; }
+.tile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 40px; }
+.tile {
+  position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+  display: block; text-decoration: none; cursor: pointer;
 }
+.tile-bg { position: absolute; inset: 0; background-size: cover; background-position: top center; }
 @media (prefers-reduced-motion: no-preference) {
-  .explore-item { transition: padding-left 0.3s var(--ease); }
+  .tile-bg { transition: transform 0.6s var(--ease); }
 }
-.explore-item:hover { padding-left: 14px; }
-.explore-title { font-family: var(--font-serif); font-size: 26px; font-style: italic; font-weight: 500; color: var(--white); margin-bottom: 8px; }
-.explore-desc { font-size: 14px; color: var(--muted); max-width: 440px; line-height: 1.75; }
-.explore-arrow { flex-shrink: 0; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.tile:hover .tile-bg { transform: scale(1.06); }
+.tile-gold .tile-bg { background: linear-gradient(160deg, var(--gold-light) 0%, var(--gold) 55%, #8a6f2e 100%); }
+.tile-dark .tile-bg { background: linear-gradient(160deg, #3a1414 0%, var(--black) 100%); }
+.tile-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,8,8,0.88) 0%, rgba(8,8,8,0.1) 55%, rgba(8,8,8,0) 75%); }
+.tile-gold .tile-overlay { background: linear-gradient(0deg, rgba(8,8,8,0.35) 0%, rgba(8,8,8,0) 60%); }
+.tile-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px; z-index: 2; }
+.tile-title { font-family: var(--font-serif); font-weight: 500; font-size: 24px; color: var(--white); margin-bottom: 8px; }
+.tile-desc { font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 14px; }
+.tile-cta { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.tile-gold .tile-title, .tile-gold .tile-cta { color: var(--black); }
+.tile-gold .tile-desc { color: rgba(8,8,8,0.72); }
 
 .email-section {
   background: var(--surface);
@@ -210,7 +228,7 @@ nav {
 .countdown-number { font-family: var(--font-serif); font-weight: 500; font-size: 28px; color: var(--gold); display: block; }
 .countdown-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
 
-.page-hero { padding: 150px 48px 70px; max-width: 880px; margin: 0 auto; }
+.page-hero { padding: 184px 48px 70px; max-width: 880px; margin: 0 auto; }
 .page-hero-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(44px, 8vw, 80px); letter-spacing: -0.01em; line-height: 1.02; margin-bottom: 20px; color: var(--white); }
 .page-hero-title span { color: var(--gold); }
 .page-hero-sub { font-family: var(--font-serif); font-style: italic; font-size: 19px; color: var(--text); max-width: 540px; }
@@ -294,7 +312,7 @@ nav {
 .logo-arrow { font-size: 20px; color: var(--muted); }
 
 /* About */
-.about-hero { padding: 150px 48px 56px; max-width: 880px; margin: 0 auto; }
+.about-hero { padding: 184px 48px 56px; max-width: 880px; margin: 0 auto; }
 .about-name { font-family: var(--font-serif); font-weight: 500; font-size: clamp(48px, 9vw, 92px); letter-spacing: -0.02em; line-height: 1; margin-bottom: 24px; color: var(--white); }
 .about-name span { color: var(--gold); }
 .about-roles { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
@@ -351,16 +369,24 @@ footer { background: var(--black); border-top: 1px solid var(--border); padding:
 .mobile-close { position: absolute; top: 24px; right: 24px; font-size: 22px; color: var(--muted); cursor: pointer; }
 
 @media (max-width: 768px) {
-  nav { padding: 16px 24px; }
+  .utility-bar { padding: 7px 12px; font-size: 9px; }
+  nav { top: 30px; padding: 16px 24px; }
   .nav-links { display: none; }
   .hamburger { display: flex; }
-  #home-hero { padding: 110px 24px 60px; }
-  .hero-stats { gap: 32px; flex-wrap: wrap; }
+  #home-hero { flex-direction: column; align-items: stretch; min-height: auto; }
+  .hero-art { position: static; width: 100%; height: 320px; order: -1; }
+  .hero-art::before { background: linear-gradient(180deg, rgba(13,13,13,0) 55%, var(--dark) 100%); }
+  .hero-art::after { display: none; }
+  .hero-content { padding: 48px 24px 56px; text-align: center; max-width: 100%; }
+  .hero-btns { justify-content: center; }
+  .hero-stats { gap: 32px; flex-wrap: wrap; justify-content: center; }
   .home-section { padding: 60px 24px; }
+  .tile-grid { grid-template-columns: 1fr; }
+  .tile { aspect-ratio: 16 / 11; }
   .email-section { padding: 60px 24px; }
   .email-form { flex-direction: column; }
   .email-input { border-right: 1px solid var(--border); border-bottom: none; }
-  .page-hero { padding: 120px 24px 50px; }
+  .page-hero { padding: 150px 24px 50px; }
   .book-showcase { grid-template-columns: 1fr; padding: 40px 24px; gap: 36px; }
   .book-cover-wrap { position: static; max-width: 300px; }
   .book2-inner { grid-template-columns: 1fr; padding: 36px 24px; gap: 28px; }
@@ -368,7 +394,7 @@ footer { background: var(--black); border-top: 1px solid var(--border); padding:
   .ratings-cta { padding: 0 24px; }
   .timeline { padding: 0 24px 60px; }
   .logo-evolution { padding: 56px 24px; }
-  .about-hero { padding: 110px 24px 48px; }
+  .about-hero { padding: 140px 24px 48px; }
   .about-body { grid-template-columns: 1fr; padding: 40px 24px; gap: 36px; }
   .closing-prompt { padding: 48px 24px 70px; }
   footer { padding: 40px 24px 24px; }
@@ -377,6 +403,8 @@ footer { background: var(--black); border-top: 1px solid var(--border); padding:
 </style>
 </head>
 <body>
+
+<div class="utility-bar">Free To Read · <strong>Rated 9.0 / 10</strong> · 1.1M Views In 60 Days</div>
 
 <div class="mobile-menu" id="mobileMenu">
   <button class="mobile-close" onclick="closeMobileMenu()">Close</button>
@@ -406,6 +434,9 @@ footer { background: var(--black); border-top: 1px solid var(--border); padding:
 <!-- HOME -->
 <div id="page-home" class="page active">
   <section id="home-hero">
+    <div class="hero-art">
+      <img src="book-cover.jpeg?v=2" alt="Jace Halloway: When Shadows Stir book cover">
+    </div>
     <div class="hero-content">
       <p class="hero-eyebrow">Fantasy Author · Screenwriter · Content Creator</p>
       <h1 class="hero-title">Chilly<span>MZ</span></h1>
@@ -423,29 +454,35 @@ footer { background: var(--black); border-top: 1px solid var(--border); padding:
     </div>
   </section>
 
-  <section class="home-section">
+  <section class="home-section tiles-section">
     <div class="section-label">Explore</div>
-    <div class="explore-list">
-      <a class="explore-item" href="https://drive.google.com/file/d/1cO6UWN2ovMubYXsLKaPSqnMO60SWI1Pp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="explore-title">Jace Halloway</div>
-          <p class="explore-desc">Dragon blood. Ancient secrets. A war he was never meant to survive. Book 1 is free and Book 2 is on the way.</p>
+    <div class="tile-grid">
+      <a class="tile" href="https://drive.google.com/file/d/1cO6UWN2ovMubYXsLKaPSqnMO60SWI1Pp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+        <div class="tile-bg" style="background-image:url('book-cover.jpeg?v=2');"></div>
+        <div class="tile-overlay"></div>
+        <div class="tile-text">
+          <div class="tile-title">Jace Halloway</div>
+          <p class="tile-desc">Book 1 is free and Book 2 is on the way.</p>
+          <span class="tile-cta">Read Now</span>
         </div>
-        <span class="explore-arrow">Read Now</span>
       </a>
-      <a class="explore-item" onclick="showPage('ratings')">
-        <div>
-          <div class="explore-title">Chapter Ratings</div>
-          <p class="explore-desc">Every chapter of the best fantasy series scored and mapped out, Red Rising, Fourth Wing, ACOTAR and more.</p>
+      <a class="tile tile-gold" onclick="showPage('ratings')">
+        <div class="tile-bg"></div>
+        <div class="tile-overlay"></div>
+        <div class="tile-text">
+          <div class="tile-title">Chapter Ratings</div>
+          <p class="tile-desc">Every chapter scored and mapped out.</p>
+          <span class="tile-cta">View Ratings</span>
         </div>
-        <span class="explore-arrow">View Ratings</span>
       </a>
-      <a class="explore-item" onclick="showPage('history')">
-        <div>
-          <div class="explore-title">The Journey</div>
-          <p class="explore-desc">From first draft to viral content. The story behind ChillyMZ, Jace Halloway, and building a brand from scratch.</p>
+      <a class="tile tile-dark" onclick="showPage('history')">
+        <div class="tile-bg"></div>
+        <div class="tile-overlay"></div>
+        <div class="tile-text">
+          <div class="tile-title">The Journey</div>
+          <p class="tile-desc">From first draft to viral content.</p>
+          <span class="tile-cta">Read Story</span>
         </div>
-        <span class="explore-arrow">Read Story</span>
       </a>
     </div>
   </section>
