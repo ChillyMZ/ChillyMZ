@@ -1,0 +1,29 @@
+[
+ {
+  "slug": "when-shadows-stir",
+  "series": "Jace Halloway",
+  "number": 1,
+  "title": "When Shadows Stir",
+  "status": "free",
+  "label": "Free to read",
+  "genre": "Dark fantasy",
+  "cover": "img/cover.webp",
+  "tile": "img/jace-tile.webp",
+  "blurb": "Seventeen-year-old Jace Halloway has always been ordinary. Then one night he discovers the blood in his veins is not human. Dragon blood. Shape shifters. A Wildlife Academy that is nothing like it seems. And buried beneath it all, a secret the Council of Kings has spent centuries trying to erase.",
+  "tagline": "He wasn't meant to survive.",
+  "chapters": "_build/chapters.json",
+  "ratingsBook": "5c40fe49-ab8c-44ef-be2f-1da5cadf256e",
+  "copyright": "© 2025 Martin E. Zoller. All rights reserved."
+ },
+ {
+  "slug": "book-2",
+  "series": "Jace Halloway",
+  "number": 2,
+  "title": "Book 2",
+  "status": "coming",
+  "label": "Coming 2027",
+  "genre": "Dark fantasy",
+  "cover": null,
+  "blurb": "The story continues in 2027. Sign up and get news and early chapters by email."
+ }
+]
