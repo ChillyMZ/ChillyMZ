@@ -1,6 +1,7 @@
 // Visit analytics for the home site. Shares the cookie choice, visitor ID and visit (session) with the
 // ratings site at /IMDb-website, so one person's path across both shows up as one visit in owner analytics.
-// Nothing is sent unless the visitor tapped Yes on the cookie banner. No ads, no third-party trackers.
+// Detailed, per-visit data is sent only after Yes on the cookie banner. A cookie-free count (page or button,
+// source, device; no ID) is sent for everyone. No ads, no third-party trackers.
 (function(){
  var API='https://ysxaabrbngghbhfdfcqy.supabase.co/functions/v1/chillymz-analytics',VISITOR='chillymz.analytics.visitor',SESSION='chillymz.analytics.session';
  var body=document.body,view=body.getAttribute('data-view')||'site-home',book=body.getAttribute('data-ratings-book')||undefined,chap=parseInt(body.getAttribute('data-chapter-num')||'',10)||undefined;
@@ -18,9 +19,12 @@
  function visible(){var now=performance.now(),ms=started?Math.round(now-started):0;started=document.visibilityState==='visible'?now:0;return Math.max(0,Math.min(120000,ms))}
  function send(event,code){if(!allowed())return;try{var p=ids();p.id=uuid();p.event=event;p.view=view;if(book)p.book=book;if(chap)p.chapter=chap;if(code)p.code=String(code).slice(0,50);p.consent=2;p.durationMs=visible();p.device=matchMedia('(max-width:800px)').matches?'mobile':'desktop';p.source=source();var nav=performance.getEntriesByType('navigation')[0];p.loadMs=nav&&nav.loadEventEnd>0?Math.min(60000,Math.round(nav.loadEventEnd/100)*100):null;
   fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),keepalive:true}).catch(function(){})}catch(e){}}
+ // Cookie-free count for everyone: page or button, source and device only. No ID, nothing stored.
+ function count(kind,code){if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;try{var p={event:'count',site:'home',kind:kind,view:view,source:source(),device:matchMedia('(max-width:800px)').matches?'mobile':'desktop'};if(code)p.code=String(code).slice(0,50);if(chap)p.chapter=chap;fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),keepalive:true}).catch(function(){})}catch(e){}}
+ count('view');
  // Clicks on anything marked data-track
- document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-track]');if(t)send('click',t.getAttribute('data-track'))},true);
- document.addEventListener('submit',function(e){var t=e.target.closest('[data-track]');if(t)send('click',t.getAttribute('data-track'))},true);
+ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-track]');if(t){count('click',t.getAttribute('data-track'));send('click',t.getAttribute('data-track'))}},true);
+ document.addEventListener('submit',function(e){var t=e.target.closest('[data-track]');if(t){count('click',t.getAttribute('data-track'));send('click',t.getAttribute('data-track'))}},true);
  // Scroll depth (once per mark) and finishing a chapter
  var marks=[25,50,75,100],hit={},done=false;
  addEventListener('scroll',function(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight,pct=max>0?h.scrollTop/max*100:100;
