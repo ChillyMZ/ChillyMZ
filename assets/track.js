@@ -1,0 +1,40 @@
+// Visit analytics for the home site. Shares the cookie choice, visitor ID and visit (session) with the
+// ratings site at /IMDb-website, so one person's path across both shows up as one visit in owner analytics.
+// Nothing is sent unless the visitor tapped Yes on the cookie banner. No ads, no third-party trackers.
+(function(){
+ var API='https://ysxaabrbngghbhfdfcqy.supabase.co/functions/v1/chillymz-analytics',VISITOR='chillymz.analytics.visitor',SESSION='chillymz.analytics.session';
+ var body=document.body,view=body.getAttribute('data-view')||'site-home',book=body.getAttribute('data-ratings-book')||undefined,chap=parseInt(body.getAttribute('data-chapter-num')||'',10)||undefined;
+ function cookie(k){return document.cookie.split('; ').indexOf(k)>=0}
+ function choice(){return cookie('chillymz_metrics=allow')&&cookie('chillymz_metrics_version=4')?'allow':cookie('chillymz_metrics=deny')?'deny':null}
+ function allowed(){return choice()==='allow'&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl}
+ function uuid(){return crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,function(c){return(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)})}
+ function ids(){var now=Date.now(),v,s;try{v=JSON.parse(localStorage.getItem(VISITOR)||'null');s=JSON.parse(sessionStorage.getItem(SESSION)||'null')}catch(e){}
+  if(!v||v.expires<now){v={id:uuid(),expires:now+90*86400000};try{localStorage.setItem(VISITOR,JSON.stringify(v))}catch(e){}}
+  if(!s||s.last<now-30*60000)s={id:uuid(),last:now};s.last=now;try{sessionStorage.setItem(SESSION,JSON.stringify(s))}catch(e){}return {visitor:v.id,session:s.id}}
+ var TAGS={ig:'instagram',instagram:'instagram',tt:'tiktok',tiktok:'tiktok',th:'threads',threads:'threads',yt:'youtube',youtube:'youtube',fb:'facebook',facebook:'facebook'};
+ function source(){try{var kept=sessionStorage.getItem('chillymz.source');if(kept)return kept;var tag=(new URLSearchParams(location.search).get('src')||'').toLowerCase(),ua=navigator.userAgent,f=TAGS[tag]||(/Barcelona/.test(ua)?'threads':/Instagram/.test(ua)?'instagram':/musical_ly|BytedanceWebview|TikTok/i.test(ua)?'tiktok':/FBAN|FBAV/.test(ua)?'facebook':'');if(f){sessionStorage.setItem('chillymz.source',f);return f}}catch(e){}
+  try{if(document.referrer){var h=new URL(document.referrer).hostname;return h===location.hostname?'internal':(/instagram|facebook|tiktok|youtube|google|bing|duckduckgo/.exec(h)||['external'])[0]}}catch(e){}return 'direct'}
+ var started=document.visibilityState==='visible'?performance.now():0;
+ function visible(){var now=performance.now(),ms=started?Math.round(now-started):0;started=document.visibilityState==='visible'?now:0;return Math.max(0,Math.min(120000,ms))}
+ function send(event,code){if(!allowed())return;try{var p=ids();p.id=uuid();p.event=event;p.view=view;if(book)p.book=book;if(chap)p.chapter=chap;if(code)p.code=String(code).slice(0,50);p.consent=2;p.durationMs=visible();p.device=matchMedia('(max-width:800px)').matches?'mobile':'desktop';p.source=source();var nav=performance.getEntriesByType('navigation')[0];p.loadMs=nav&&nav.loadEventEnd>0?Math.min(60000,Math.round(nav.loadEventEnd/100)*100):null;
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),keepalive:true}).catch(function(){})}catch(e){}}
+ // Clicks on anything marked data-track
+ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-track]');if(t)send('click',t.getAttribute('data-track'))},true);
+ document.addEventListener('submit',function(e){var t=e.target.closest('[data-track]');if(t)send('click',t.getAttribute('data-track'))},true);
+ // Scroll depth (once per mark) and finishing a chapter
+ var marks=[25,50,75,100],hit={},done=false;
+ addEventListener('scroll',function(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight,pct=max>0?h.scrollTop/max*100:100;
+  if(view==='site-chapter'){if(!done&&pct>92){done=true;send('chapter_finished')}return}
+  marks.forEach(function(m){if(pct>=m-2&&!hit[m]){hit[m]=1;send('scroll_depth',m)}})},{passive:true});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')send('heartbeat');else started=performance.now()});
+ addEventListener('pagehide',function(){send('exit')});
+ setInterval(function(){if(document.visibilityState==='visible')send('heartbeat')},30000);
+ // Cookie banner, same choice as the ratings site
+ function start(){started=performance.now();send('view')}
+ if(choice()){start();return}
+ var box=document.createElement('section');box.className='consent';box.setAttribute('aria-label','Cookie preferences');
+ box.innerHTML='<div><h2>Allow cookies?</h2><p>We use cookies to see how the site is used, so we can make ChillyMZ better. <mark>No ads, ever.</mark> <a href="https://chillymz.github.io/IMDb-website/privacy/">Privacy policy</a></p></div><div class="consent-actions"><button type="button" data-c="deny">No</button><button type="button" data-c="allow">Yes</button></div>';
+ box.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-c');if(!v)return;var dnt=navigator.doNotTrack==='1'||navigator.globalPrivacyControl;if(dnt)v='deny';var sec=location.protocol==='https:'?'; Secure':'';
+  document.cookie='chillymz_metrics='+v+'; Path=/; Max-Age=15552000; SameSite=Lax'+sec;document.cookie='chillymz_metrics_version=4; Path=/; Max-Age=15552000; SameSite=Lax'+sec;box.remove();if(v==='allow')start();else{try{localStorage.removeItem(VISITOR);sessionStorage.removeItem(SESSION)}catch(e){}}});
+ document.body.appendChild(box);
+})();
