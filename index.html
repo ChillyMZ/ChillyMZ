@@ -248,8 +248,7 @@ nav {
 
 .book2-section { padding: 70px 48px; max-width: 1000px; margin: 0 auto; border-top: 1px solid var(--border); }
 .book2-inner {
-  background: var(--surface); border: 1px solid var(--border); padding: 56px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
 }
 .book2-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
 .book2-title { font-family: var(--font-serif); font-weight: 500; font-size: 42px; letter-spacing: -0.01em; line-height: 1.02; margin-bottom: 14px; color: var(--white); }
@@ -257,23 +256,23 @@ nav {
 .book2-signup-label { font-size: 14px; color: var(--text); margin-bottom: 16px; }
 
 /* Ratings (lean teaser, since full ratings now live on the companion IMDb-style site) */
-.ratings-highlights { display: flex; flex-wrap: wrap; gap: 2px; max-width: 880px; margin: 0 auto 8px; padding: 0 48px; }
+.ratings-highlights { max-width: 640px; margin: 0 auto 8px; padding: 0 48px; }
 .rating-chip {
-  flex: 1 1 200px; background: var(--surface); border: 1px solid var(--border);
-  padding: 24px; text-align: left;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding: 22px 0; border-bottom: 1px solid var(--border);
 }
-.rating-chip-title { display: block; font-size: 13px; color: var(--text); margin-bottom: 10px; }
-.rating-chip-score { font-family: var(--font-serif); font-weight: 500; font-size: 30px; color: var(--gold); }
+.rating-chip-title { font-size: 16px; color: var(--text); }
+.rating-chip-score { font-family: var(--font-serif); font-weight: 500; font-size: 26px; color: var(--gold); flex-shrink: 0; }
 .ratings-cta { max-width: 560px; margin: 56px auto 100px; padding: 0 48px; text-align: center; }
 .ratings-cta p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
 
 /* History */
-.timeline { padding: 0 48px 90px; max-width: 700px; margin: 0 auto; }
-.timeline-item { display: grid; grid-template-columns: 72px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--border); }
-.timeline-item:last-child { border-bottom: 1px solid var(--border); }
-.timeline-year { font-family: var(--font-serif); font-weight: 500; font-size: 18px; color: var(--gold); }
-.timeline-event { font-family: var(--font-serif); font-weight: 500; font-size: 19px; margin-bottom: 8px; color: var(--white); }
-.timeline-detail { font-size: 14px; color: var(--muted); line-height: 1.85; }
+.timeline { padding: 0 48px 90px; max-width: 620px; margin: 0 auto; }
+.timeline-item { padding: 0 0 48px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-year { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.timeline-event { font-family: var(--font-serif); font-weight: 500; font-size: 24px; margin-bottom: 10px; color: var(--white); }
+.timeline-detail { font-size: 14px; color: var(--muted); line-height: 1.85; max-width: 520px; }
 .coming-soon-badge {
   display: inline-block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
   color: var(--muted); border: 1px solid var(--border); padding: 6px 14px; margin-top: 6px;
@@ -298,20 +297,20 @@ nav {
 .about-hero { padding: 150px 48px 56px; max-width: 880px; margin: 0 auto; }
 .about-name { font-family: var(--font-serif); font-weight: 500; font-size: clamp(48px, 9vw, 92px); letter-spacing: -0.02em; line-height: 1; margin-bottom: 24px; color: var(--white); }
 .about-name span { color: var(--gold); }
-.about-roles { display: flex; gap: 20px; flex-wrap: wrap; }
-.about-role { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 7px 18px; }
+.about-roles { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.about-roles .about-role:not(:last-child)::after { content: '·'; margin: 0 14px; color: var(--gold); }
 
 .about-body { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; padding: 56px 48px 90px; max-width: 880px; margin: 0 auto; }
-.about-heading { font-family: var(--font-serif); font-weight: 500; font-size: 24px; margin-bottom: 20px; color: var(--white); }
+.about-heading { font-family: var(--font-serif); font-weight: 500; font-size: 24px; margin-bottom: 24px; color: var(--white); }
 .what-i-do { list-style: none; }
 .what-i-do li {
-  padding: 16px 0; border-bottom: 1px solid var(--border);
-  font-size: 15px; color: var(--text);
+  padding: 0 0 20px 20px; position: relative;
+  font-size: 15px; color: var(--text); line-height: 1.7;
 }
-.what-i-do li:first-child { border-top: 1px solid var(--border); }
+.what-i-do li + li { margin-top: 4px; }
+.what-i-do li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 1px; background: var(--gold); }
 
-.credential { border-top: 1px solid var(--border); padding: 18px 0; }
-.credential:last-child { border-bottom: 1px solid var(--border); }
+.credential + .credential { margin-top: 28px; }
 .cred-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
 .cred-value { font-family: var(--font-serif); font-weight: 500; font-size: 17px; color: var(--white); }
 .cred-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
