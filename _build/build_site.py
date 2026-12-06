@@ -133,12 +133,21 @@ for b in books:
           'bookFormat': 'https://schema.org/EBook', 'genre': b.get('genre'), 'isAccessibleForFree': True, 'url': f'{SITE}/{base}/', 'image': f'{SITE}/{b["cover"]}',
           'numberOfPages': None}
     ld.pop('numberOfPages')
-    book_page = head(f'Read {full(b)} free · ChillyMZ', f'Read {full(b)} by Martin E. Zoller free online, chapter by chapter. {b["blurb"][:110]}', base + '/', 2, jsonld=ld, image=b['cover']) + f'''
+    # Opening of the first chapter right on the book page, so visitors start reading before deciding.
+    first_ch = chapters[0]; words = 0; opening = []
+    for para in first_ch['paras']:
+        opening.append(para); words += len(para.split())
+        if words >= 170: break
+    preview = (f'<section class="preview"><div class="preview-in"><p class="preview-kicker">Start reading · {E(first_ch["title"])}</p><div class="prose">'
+               + ''.join(f'<p>{E(x)}</p>' for x in opening)
+               + f'</div><div class="preview-fade" aria-hidden="true"></div><a class="btn" data-track="preview_continue" href="{chapter_slug(first_ch)}/">Keep reading {E(first_ch["title"])}</a>'
+               + f'<p class="preview-note">{len(chapters)} parts · free · no sign-up</p></div></section>')
+    book_page = head(f'Read {full(b)} free · ChillyMZ', f'Read {full(b)} by Martin E. Zoller free online, chapter by chapter. {b["blurb"][:110]}', base + '/', 2, css=('site', 'reader'), jsonld=ld, image=b['cover']) + f'''
 <body data-book="{b["slug"]}" data-view="site-book" data-ratings-book="{b["ratingsBook"]}">{nav(2)}<main><section class="bookhero"><div class="wrap">{jacket(b, 2)}
 <div><small>{E(b["series"])} · Book {b["number"]} · {E(b["label"])}</small><h1>{E(b["title"])}</h1><p>{E(b["blurb"])}</p><p class="tag">{E(b.get("tagline", ""))}</p>
 <div class="go"><a class="btn" data-track="book_start" href="{chapter_slug(chapters[0])}/">Start reading</a><a class="btn continue" data-track="book_continue" href="#">Continue</a><a class="arrow" data-track="book_rate" href="{rate_base}">Rate the chapters</a></div>
 <p class="note">{sum(c["title"] != "Epilogue" for c in chapters)} chapters{" + epilogue" if any(c["title"] == "Epilogue" for c in chapters) else ""} · about {round(total / 60)} hours · {E(b.get("genre", ""))}</p></div></div></section>
-<section class="chapters"><div class="wrap"><div class="head"><h2>Chapters</h2></div><ol>{items}</ol><p class="note" style="color:var(--muted);margin-top:24px">{E(b.get("copyright", ""))}</p></div></section></main>
+{preview}<section class="chapters"><div class="wrap"><div class="head"><h2>Chapters</h2></div><ol>{items}</ol><p class="note" style="color:var(--muted);margin-top:24px">{E(b.get("copyright", ""))}</p></div></section></main>
 {footer(2)}<script src="../../assets/reader.js"></script><script src="../../assets/track.js" defer></script></body></html>'''
     write(base + '/index.html', book_page)
     for i, c in enumerate(chapters):
