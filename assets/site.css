@@ -141,3 +141,26 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink);text-decoration:un
 .consent input[role=switch]::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .consent input[role=switch]:checked{background:#4166d5}.consent input[role=switch]:checked::after{transform:translateX(20px)}
 .consent .cc-row+.cc-primary{margin-top:20px}
+/* Book page: opening of chapter 1 */
+.preview{background:var(--paper);padding:44px 0 8px}
+.preview-in{position:relative;max-width:36rem;margin:0 auto;padding:0 22px}
+.preview-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a6d1f;margin-bottom:16px}
+.preview .prose{font-family:var(--serif);font-size:21px;line-height:1.65;color:#1c1a17}
+.preview .prose p+p{text-indent:1.4em}
+.preview-fade{height:90px;margin-top:-90px;position:relative;background:linear-gradient(rgba(246,242,234,0),var(--paper))}
+.preview .btn{margin-top:18px}
+.preview-note{font-size:13px;color:var(--muted);margin-top:10px}
+@media (max-width:700px){
+ .bookhero{padding:24px 0 28px}
+ .bookhero .wrap{grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:start}
+ .bookhero .jacket{max-width:104px}
+ .bookhero h1{font-size:38px;margin:4px 0 10px}
+ .bookhero small{font-size:10px}
+ .bookhero p{font-size:15px}
+ .bookhero .tag{font-size:16px}
+ .bookhero .go{grid-column:1/-1;margin-top:16px}
+ .bookhero .wrap>div:last-child{display:contents}
+ .bookhero .wrap>div:last-child>small,.bookhero .wrap>div:last-child>h1{grid-column:2}
+ .bookhero .wrap>div:last-child>p,.bookhero .wrap>div:last-child>.note{grid-column:1/-1}
+ .bookhero .wrap>.jacket{grid-row:1/span 2}
+}
